@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FindIt - IEM Lost and Found portal">
+  <title>FindIt | IEM Lost & Found</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#" id="homeLink">
+    <span class="brand-mark">F</span>
+    <span>
+      <strong>FindIt</strong>
+      <small>IEM LOST & FOUND</small>
+    </span>
+  </a>
+
+  <nav class="header-actions">
+    <button class="nav-link" id="browseNav">Browse reports</button>
+    <button class="nav-link" id="myReportsNav">My reports</button>
+    <button class="button button-outline button-small" id="accountNav">
+      Student / Staff login
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="welcomeSection">
+  <div class="hero-copy">
+    <p class="eyebrow">INDIAN INSTITUTE OF ENGINEERING MANAGEMENT</p>
+
+    <h1>Lost something?<br><span>Let's find it.</span></h1>
+
+    <p class="hero-description">
+      A shared Lost & Found space for the IEM community,
+      campus visitors and event participants.
+    </p>
+
+    <div class="hero-actions">
+      <button class="button button-primary" id="startReportBtn">
+        Report an item →
+      </button>
+
+      <button class="button button-light" id="browseHeroBtn">
+        Browse reports
+      </button>
+    </div>
+
+    <p class="hero-note">
+      Choose a campus to get started. Ashram is the first fully supported campus.
+    </p>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-circle"></div>
+
+    <div class="art-card art-card-main">
+      <span class="art-icon">⌕</span>
+      <strong>Lost & found,<br>together.</strong>
+      <small>One community. One place.</small>
+    </div>
+
+    <div class="art-card art-card-small">
+      <span>✓</span>
+      <div>
+        <strong>Found it!</strong>
+        <small>Ready to return</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section selector-section" id="setupSection">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">GET STARTED</p>
+      <h2>First, tell us a little about you</h2>
+    </div>
+
+    <p>Your choices help us show the right campus locations.</p>
+  </div>
+
+  <div class="setup-grid">
+
+    <div class="panel">
+      <label class="field-label" for="userType">I am a...</label>
+
+      <select id="userType" class="field">
+        <option value="">Choose user type</option>
+        <option value="student">IEM Student</option>
+        <option value="staff">IEM Staff Member</option>
+        <option value="visitor">Visitor / Other college participant</option>
+      </select>
+
+      <p class="field-help">
+        Visitors can browse and report without creating an account.
+      </p>
+    </div>
+
+    <div class="panel">
+      <label class="field-label" for="campusSelect">
+        I want to search in...
+      </label>
+
+      <select id="campusSelect" class="field">
+        <option value="">Choose campus</option>
+        <option value="Ashram Campus">Ashram Campus</option>
+        <option value="Gurukul Campus">Gurukul Campus — Coming soon</option>
+        <option value="Management Campus">Management Campus — Coming soon</option>
+        <option value="Newtown Campus">Newtown Campus — Coming soon</option>
+      </select>
+
+      <p class="field-help">
+        Ashram Campus has detailed floor and location filters in this first version.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="setup-message" id="setupMessage" role="status">
+    Choose your user type and campus to continue.
+  </div>
+
+</section>
+
+<section class="section workspace hidden" id="workspaceSection">
+
+  <div class="section-heading workspace-heading">
+    <div>
+      <p class="eyebrow" id="workspaceEyebrow">ASHRAM CAMPUS</p>
+      <h2 id="workspaceTitle">Find it. Report it. Return it.</h2>
+    </div>
+
+    <button class="text-button" id="changeSelectionBtn">
+      Change selection
+    </button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="report">Report an item</button>
+    <button class="tab" data-tab="browse">Browse reports</button>
+    <button class="tab" data-tab="mine">My reports</button>
+  </div>
+
+  <section class="tab-panel" id="reportPanel">
+
+    <div class="report-intro">
+      <h3>What would you like to report?</h3>
+      <p>Share clear details so the right person can recognise the item.</p>
+    </div>
+
+    <div class="choice-grid">
+
+      <button class="choice-card selected" data-report-type="lost" type="button">
+        <span class="choice-icon">⌕</span>
+        <span>
+          <strong>I lost something</strong>
+          <small>Tell us what is missing.</small>
+        </span>
+        <span class="choice-check">✓</span>
+      </button>
+
+      <button class="choice-card" data-report-type="found" type="button">
+        <span class="choice-icon">✦</span>
+        <span>
+          <strong>I found something</strong>
+          <small>Help return an item.</small>
+        </span>
+        <span class="choice-check">✓</span>
+      </button>
+
+    </div>
+
+    <form id="reportForm" class="form-card">
+
+      <input type="hidden" id="reportType" value="lost">
+
+      <div class="form-section-title">
+        <span>01</span>
+        <div>
+          <h3>Item details</h3>
+          <p>Describe the item as clearly as possible.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label for="itemName">Item name *</label>
+          <input class="field" id="itemName" required maxlength="80"
+            placeholder="e.g. Black water bottle">
+        </div>
+
+        <div class="form-field">
+          <label for="itemDate" id="itemDateLabel">Date lost *</label>
+          <input class="field" id="itemDate" type="date" required>
+        </div>
+
+        <div class="form-field full-width">
+          <label for="itemDescription">Description *</label>
+          <textarea class="field" id="itemDescription" rows="4"
+            required maxlength="1000"
+            placeholder="Mention colour, brand, identifying marks or anything useful."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="itemTime">Approximate time</label>
+          <input class="field" id="itemTime" type="time">
+        </div>
+
+        <div class="form-field">
+          <label for="itemImage">Item photograph (optional)</label>
+          <input class="field file-field" id="itemImage" type="file" accept="image/*">
+
+          <small class="field-help">
+            Images are only previewed locally in this frontend version.
+          </small>
+
+          <div class="image-preview hidden" id="imagePreview">
+            <img id="previewImage" alt="Selected item preview">
+            <button type="button" class="text-button" id="removeImageBtn">
+              Remove image
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-section-title section-spaced">
+        <span>02</span>
+        <div>
+          <h3>Where did it happen?</h3>
+          <p>Select the closest known location.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label for="floorSelect">Floor / area *</label>
+          <select class="field" id="floorSelect" required>
+            <option value="">Choose floor / area</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="locationType">Location type</label>
+          <select class="field" id="locationType">
+            <option value="">Choose location type</option>
+          </select>
+        </div>
+
+        <div class="form-field full-width">
+          <label for="specificLocation">Specific location</label>
+          <select class="field" id="specificLocation">
+            <option value="">Choose a specific place (optional)</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="visitor-fields hidden" id="visitorFields">
+
+        <div class="form-section-title section-spaced">
+          <span>03</span>
+          <div>
+            <h3>Visitor / event details</h3>
+            <p>Help us identify the event, if you attended one.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="eventName">Event or hackathon name</label>
+            <input class="field" id="eventName" maxlength="120"
+              placeholder="e.g. College hackathon">
+          </div>
+
+          <div class="form-field">
+            <label for="eventDate">Event date</label>
+            <input class="field" id="eventDate" type="date">
+          </div>
+
+          <div class="form-field">
+            <label for="visitorName">Your name *</label>
+            <input class="field" id="visitorName" maxlength="100">
+          </div>
+
+          <div class="form-field">
+            <label for="visitorContact">Contact email or phone *</label>
+            <input class="field" id="visitorContact" maxlength="120">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <p>
+          <span class="required-star">*</span>
+          Required fields. Do not include passwords, OTPs or sensitive personal information.
+        </p>
+
+        <button class="button button-primary" type="submit">
+          Submit report →
+        </button>
+      </div>
+
+      <div class="form-message" id="formMessage" role="status"></div>
+
+    </form>
+  </section>
+
+  <section class="tab-panel hidden" id="browsePanel">
+
+    <div class="browse-toolbar">
+      <div>
+        <h3>Recent reports</h3>
+        <p>Browse reports submitted in this browser preview.</p>
+      </div>
+
+      <div class="browse-controls">
+        <input class="field search-field" id="searchReports"
+          placeholder="Search item or description...">
+
+        <select class="field filter-field" id="statusFilter">
+          <option value="all">All reports</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+          <option value="office">At Principal's Office</option>
+          <option value="returned">Returned</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="report-list" id="reportList"></div>
+  </section>
+
+  <section class="tab-panel hidden" id="minePanel">
+    <div class="browse-toolbar">
+      <div>
+        <h3>My reports</h3>
+        <p>Reports submitted during this browser preview appear here.</p>
+      </div>
+    </div>
+
+    <div class="report-list" id="myReportList"></div>
+  </section>
+
+</section>
+
+<section class="section coming-section hidden" id="comingSection">
+  <div class="coming-card">
+    <span class="coming-icon">✦</span>
+    <p class="eyebrow">CAMPUS EXPANSION</p>
+    <h2 id="comingTitle">More campuses are coming soon.</h2>
+
+    <p>
+      Detailed location reporting is currently being developed for Ashram Campus.
+      Reports for this campus are not enabled yet.
+    </p>
+
+    <button class="button button-primary" id="backToAshramBtn">
+      Choose Ashram Campus
+    </button>
+  </div>
+</section>
+
+<section class="section trust-strip">
+  <div>
+    <span class="trust-icon">⌂</span>
+    <div>
+      <strong>Campus-aware</strong>
+      <small>Find items by campus and location.</small>
+    </div>
+  </div>
+
+  <div>
+    <span class="trust-icon">◎</span>
+    <div>
+      <strong>Community-powered</strong>
+      <small>Students, staff and visitors can help.</small>
+    </div>
+  </div>
+
+  <div>
+    <span class="trust-icon">✓</span>
+    <div>
+      <strong>Return with care</strong>
+      <small>Ownership should be checked before collection.</small>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#">
+    <span class="brand-mark">F</span>
+    <span>
+      <strong>FindIt</strong>
+      <small>IEM LOST & FOUND</small>
+    </span>
+  </a>
+
+  <p>
+    A community project concept. Official IEM approval and operational arrangements
+    are required before public launch.
+  </p>
+
+  <small>© 2026 FindIt • Frontend prototype</small>
+</footer>
+
+<dialog class="modal" id="accountModal">
+  <form method="dialog" class="modal-card">
+    <button class="modal-close" aria-label="Close" value="close">×</button>
+
+    <p class="eyebrow">IEM COMMUNITY</p>
+    <h2>Student & Staff accounts</h2>
+
+    <p>
+      Secure registration and login will be enabled after the backend,
+      official email OTP service and account-verification process are connected.
+    </p>
+
+    <div class="notice-box">
+      This frontend preview does not create accounts or verify registration numbers.
+      Please don't enter real passwords or personal ID details here.
+    </div>
+
+    <button class="button button-primary modal-done" value="close">
+      Got it
+    </button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
