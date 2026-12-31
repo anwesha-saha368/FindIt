@@ -1,4 +1,3 @@
-
 import express from 'express'
 import cors from 'cors'
 import bcrypt from 'bcryptjs'
@@ -20,10 +19,6 @@ dotenv.config({
 
 const SUPABASE_URL = process.env.SUPABASE_URL
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY
-console.log(
-  'Supabase URL format:',
-  new URL(SUPABASE_URL).pathname
-)
 
 if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
   throw new Error('Supabase environment variables are missing.')
@@ -714,8 +709,8 @@ app.delete('/api/reports/:id', async (req, res) => {
 async function startServer() {
   await migrateLegacyData()
 
-  app.listen(PORT, () => {
-    console.log(`FindIt backend running at http://localhost:${PORT}`)
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`FindIt backend running on port ${PORT}`)
     console.log('Supabase database connection configured.')
   })
 }
