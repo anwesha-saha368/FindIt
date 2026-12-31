@@ -1,9 +1,8 @@
-
 import { useEffect, useState } from 'react'
 import './App.css'
 import Auth from './Auth'
 
-const API = 'http://localhost:5000'
+const API = 'https://findit-backend-podu.onrender.com'
 
 const campuses = [
   'Ashram Campus',
