@@ -47,7 +47,7 @@ function Auth({ onLogin, onVisitor }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000${endpoint}`,
+        `https://findit-backend-podu.onrender.com${endpoint}`,
         {
           method: 'POST',
           headers: {
